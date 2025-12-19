@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Bhumika Das - Experiential Portfolio</title>
+    <meta name="description"
+        content="Experiential portfolio of Bhumika Das, a UI/UX Designer & B.Tech CSE Student bridging creative chaos and clean code." />
+    <meta name="keywords" content="Bhumika Das, UI/UX Designer, Portfolio, Frontend Developer, Product Design" />
+    <meta name="author" content="Bhumika Das" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://bhumikadas.design/" />
+    <meta property="og:title" content="Bhumika Das - Experiential Portfolio" />
+    <meta property="og:description"
+        content="Experiential portfolio of Bhumika Das, a UI/UX Designer & B.Tech CSE Student bridging creative chaos and clean code." />
+    <meta property="og:image" content="./screen.png" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://bhumikadas.design/" />
+    <meta property="twitter:title" content="Bhumika Das - Experiential Portfolio" />
+    <meta property="twitter:description"
+        content="Experiential portfolio of Bhumika Das, a UI/UX Designer & B.Tech CSE Student bridging creative chaos and clean code." />
+    <meta property="twitter:image" content="./screen.png" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="./screen.png" />
+    <link rel="manifest" href="./site.webmanifest" />
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Theme Configuration -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#5b13ec",
+                        "primary-hover": "#4a0bc4",
+                        "accent-pink": "#ec13bc",
+                        "accent-cyan": "#13ecdb",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#161022",
+                        "card-dark": "#221933",
+                        "border-dark": "#443267"
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "2xl": "2rem",
+                        "full": "9999px"
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #161022;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #443267;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #5b13ec;
+        }
+
+        .glass-nav {
+            background: rgba(22, 16, 34, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(68, 50, 103, 0.5);
+        }
+
+        .text-outline {
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
+            color: transparent;
+        }
+
+        /* Custom Cursor Global Hidden */
+        html,
+        body,
+        a,
+        button {
+            cursor: none !important;
+        }
+
+        .hover-card-tilt {
+            transform-style: preserve-3d;
+            transform: perspective(1000px);
+        }
+
+        /* Creative Custom Cursor */
+        .cursor-dot,
+        .cursor-outline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+        }
+
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: white;
+            /* Changed to white for difference mode */
+            mix-blend-mode: difference;
+        }
+
+        .cursor-outline {
+            width: 50px;
+            /* Slightly larger */
+            height: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            background: rgba(255, 255, 255, 0.05);
+            /* Slight fill */
+            transition: width 0.3s, height 0.3s, background-color 0.3s;
+            mix-blend-mode: difference;
+            /* Visible on all backgrounds */
+            backdrop-filter: blur(2px);
+            /* Smooth creative feel */
+        }
+
+        /* Auto Scroll Marquee */
+        .marquee-container {
+            display: flex;
+            width: max-content;
+            animation: marquee 20s linear infinite reverse;
+            /* Reversed to ensure R->L flow if default was L->R */
+        }
+
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* Spotlight Effect */
+        .spotlight-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .spotlight-card::before {
+            content: '';
+            position: absolute;
+            background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y),
+                    rgba(255, 255, 255, 0.06),
+                    transparent 40%);
+            z-index: 1;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.5s;
+            pointer-events: none;
+        }
+
+        .spotlight-card:hover::before {
+            opacity: 1;
+        }
+
+        /* Scroll Reveal */
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+    <!-- Animation Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display antialiased overflow-x-hidden selection:bg-primary selection:text-white">
+    <!-- Floating Navigation Dock -->
+    <div class="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 w-full max-w-fit px-4">
+        <nav
+            class="glass-nav rounded-full px-2 py-2 flex items-center justify-between gap-2 shadow-2xl shadow-black/50">
+            <a class="flex flex-col items-center justify-center size-12 rounded-full hover:bg-white/10 text-gray-400 hover:text-white transition-colors group"
+                href="#home">
+                <span class="material-symbols-outlined text-2xl group-hover:text-primary transition-colors">home</span>
+                <span
+                    class="text-[10px] font-bold mt-0.5 opacity-0 group-hover:opacity-100 absolute -top-8 bg-black px-2 py-1 rounded transition-opacity">Home</span>
+            </a>
+            <a class="flex flex-col items-center justify-center size-12 rounded-full hover:bg-white/10 text-gray-400 hover:text-white transition-colors group"
+                href="#about">
+                <span
+                    class="material-symbols-outlined text-2xl group-hover:text-accent-cyan transition-colors">person</span>
+                <span
+                    class="text-[10px] font-bold mt-0.5 opacity-0 group-hover:opacity-100 absolute -top-8 bg-black px-2 py-1 rounded transition-opacity">About</span>
+            </a>
+            <a class="flex flex-col items-center justify-center size-12 rounded-full hover:bg-white/10 text-gray-400 hover:text-white transition-colors group"
+                href="#work">
+                <span
+                    class="material-symbols-outlined text-2xl group-hover:text-accent-pink transition-colors">grid_view</span>
+                <span
+                    class="text-[10px] font-bold mt-0.5 opacity-0 group-hover:opacity-100 absolute -top-8 bg-black px-2 py-1 rounded transition-opacity">Work</span>
+            </a>
+            <a class="flex flex-col items-center justify-center size-12 rounded-full hover:bg-white/10 text-gray-400 hover:text-white transition-colors group"
+                href="#resume">
+                <span
+                    class="material-symbols-outlined text-2xl group-hover:text-yellow-400 transition-colors">description</span>
+                <span
+                    class="text-[10px] font-bold mt-0.5 opacity-0 group-hover:opacity-100 absolute -top-8 bg-black px-2 py-1 rounded transition-opacity">Resume</span>
+            </a>
+            <div class="h-8 w-px bg-white/10 mx-1"></div>
+            <a class="flex items-center justify-center h-12 px-6 rounded-full bg-primary hover:bg-primary-hover text-white transition-all transform hover:scale-105 shadow-lg shadow-primary/30"
+                href="#contact">
+                <span class="text-sm font-bold">Let's Talk</span>
+            </a>
+        </nav>
+    </div>
+    <!-- Main Container -->
+    <main class="relative flex min-h-screen w-full flex-col pb-32">
+        <!-- Background Ambient Gradients -->
+        <div class="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
+            <div class="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] bg-primary/20 rounded-full blur-[120px]">
+            </div>
+            <div
+                class="absolute bottom-[10%] left-[-10%] w-[600px] h-[600px] bg-accent-pink/10 rounded-full blur-[100px]">
+            </div>
+        </div>
+        <!-- HERO SECTION -->
+        <section class="relative flex flex-col justify-center min-h-[90vh] px-6 md:px-20 lg:px-40 pt-20" id="home">
+            <div class="max-w-6xl mx-auto w-full">
+                <!-- Top Badge -->
+                <div
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm mb-8 w-fit">
+                    <span class="relative flex h-3 w-3">
+                        <span
+                            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+                    </span>
+                    <span class="text-xs font-medium tracking-wide text-gray-300">OPEN TO WORK</span>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="flex flex-col z-10">
+                        <h1 class="text-5xl md:text-7xl lg:text-[5.5rem] font-bold leading-[0.9] tracking-tighter mb-6">
+                            <span class="block text-white">Designing</span>
+                            <span
+                                class="block text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent-pink to-accent-cyan">Experiences,</span>
+                            <span class="block text-white opacity-80">Not Interfaces.</span>
+                        </h1>
+                        <p class="text-xl text-gray-400 max-w-lg leading-relaxed mb-8">
+                            Hi, I'm <span class="text-white font-bold">Bhumika</span>. A UI/UX Designer &amp; B.Tech CSE
+                            Student at RCCIIT, Kolkata. I bridge the gap between creative chaos and clean code.
+                        </p>
+                        <div class="flex flex-wrap gap-4">
+                            <button
+                                class="group relative px-8 py-4 bg-white text-black rounded-xl font-bold text-lg overflow-hidden transition-all hover:shadow-[0_0_40px_-10px_rgba(255,255,255,0.5)]">
+                                <span class="relative z-10 flex items-center gap-2">
+                                    Explore My World
+                                    <span
+                                        class="material-symbols-outlined transition-transform group-hover:translate-x-1 group-hover:-translate-y-1">arrow_outward</span>
+                                </span>
+                            </button>
+                            <button
+                                class="px-8 py-4 bg-transparent border border-white/20 text-white rounded-xl font-bold text-lg hover:bg-white/5 transition-colors">
+                                View Resume
+                            </button>
+                        </div>
+                    </div>
+                    <div
+                        class="relative w-full aspect-square lg:aspect-[4/5] max-h-[600px] rounded-3xl overflow-hidden group">
+                        <!-- Abstract/Artistic Portrait Placeholder -->
+                        <div
+                            class="absolute inset-0 bg-gradient-to-tr from-primary/80 to-accent-pink/50 mix-blend-overlay z-10">
+                        </div>
+                        <div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105 grayscale group-hover:grayscale-0"
+                            data-alt="Artistic abstract portrait representing Bhumika with vibrant gradients"
+                            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDds6T-72pS-Kr7yJ2nTdrsHVWhaWA365qP9l-LJhj9sbJxku7iUrJN-AVeIO5ythXX-OU2kGJYh9ky4aN5PSi5zKoghUFpFuvv6wj67jX7kMgvBLWzO_GplJkBC3kw-_nhZp_YDUb4lb1hTZby4fJKq-3Jv6mmak8Qoy9tjjrOM8FrkIxVS_N4QGUAwsbV5CnqhfFRmNBLWyXB2Q1NpB-Gsk_Jewjz1z5RNlKxQPJ0d9blHRXJw1O18XNSHuLXeiPCK2X2MXUsQlc');">
+                        </div>
+                        <!-- Floating Elements -->
+                        <div
+                            class="absolute bottom-6 left-6 right-6 z-20 p-4 rounded-2xl bg-black/40 backdrop-blur-md border border-white/10">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <p class="text-xs text-gray-400 uppercase tracking-wider">Current Status</p>
+                                    <p class="text-sm font-bold text-white">Building cool stuff @ RCCIIT</p>
+                                </div>
+                                <div class="bg-primary p-2 rounded-lg text-white">
+                                    <span class="material-symbols-outlined">code</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- MARQUEE STRIP (Static representation for layout) -->
+        <!-- MARQUEE STRIP (Auto Scrolling) -->
+        <div
+            class="w-full bg-primary -rotate-1 py-4 my-20 scale-105 border-y-4 border-black overflow-hidden relative group">
+            <div
+                class="marquee-container flex gap-8 whitespace-nowrap text-white font-black text-2xl md:text-4xl uppercase tracking-widest opacity-90">
+                <!-- Content Set 1 -->
+                <div class="flex gap-8 items-center">
+                    <span>UI/UX Design</span> • <span>Prototyping</span> • <span>User Research</span> • <span>Frontend
+                        Dev</span> • <span>Visual Design</span> • <span>Interaction</span>
+                </div>
+                <!-- Content Set 2 (Duplicate for Loop) -->
+                <div class="flex gap-8 items-center">
+                    <span>•</span> <span>UI/UX Design</span> • <span>Prototyping</span> • <span>User Research</span> •
+                    <span>Frontend Dev</span> • <span>Visual Design</span> • <span>Interaction</span>
+                </div>
+                <!-- Content Set 3 (Extra buffer) -->
+                <div class="flex gap-8 items-center">
+                    <span>•</span> <span>UI/UX Design</span> • <span>Prototyping</span> • <span>User Research</span> •
+                    <span>Frontend Dev</span> • <span>Visual Design</span> • <span>Interaction</span>
+                </div>
+            </div>
+        </div>
+        <!-- ABOUT & PHILOSOPHY -->
+        <section class="px-6 md:px-20 lg:px-40 py-20" id="about">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex flex-col md:flex-row gap-16">
+                    <div class="flex-1">
+                        <h2 class="text-primary font-bold tracking-widest uppercase mb-4 text-sm">About Me</h2>
+                        <h3 class="text-4xl md:text-5xl font-bold text-white mb-8 leading-tight">
+                            More than just pixels.<br />
+                            <span class="text-gray-500">I build systems.</span>
+                        </h3>
+                        <div class="space-y-6 text-gray-300 text-lg leading-relaxed">
+                            <p>
+                                Design isn't just about making things look good—it's about solving problems elegantly.
+                                With a background in <strong class="text-white">Computer Science Engineering</strong>, I
+                                speak the language of developers and designers alike.
+                            </p>
+                            <p>
+                                I don't just hand off designs; I understand the constraints of the DOM and the
+                                possibilities of CSS. This <span class="text-accent-pink font-bold">"Dev-igner"</span>
+                                mindset allows me to craft feasible, scalable, and delightful digital products.
+                            </p>
+                        </div>
+                        <!-- Stats/Quick Info -->
+                        <div class="flex gap-8 mt-10 border-t border-white/10 pt-8">
+                            <div>
+                                <h4 class="text-3xl font-bold text-white">3+</h4>
+                                <p class="text-sm text-gray-500">Years Studying</p>
+                            </div>
+                            <div>
+                                <h4 class="text-3xl font-bold text-white">15+</h4>
+                                <p class="text-sm text-gray-500">Projects Done</p>
+                            </div>
+                            <div>
+                                <h4 class="text-3xl font-bold text-white">100%</h4>
+                                <p class="text-sm text-gray-500">Coffee Fueled</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Bento Grid Skills -->
+                    <div class="flex-1">
+                        <div class="grid grid-cols-2 gap-4 h-full">
+                            <div
+                                class="p-6 rounded-2xl bg-card-dark border border-border-dark flex flex-col justify-between hover:border-primary transition-colors group spotlight-card">
+                                <span
+                                    class="material-symbols-outlined text-4xl text-accent-cyan bg-accent-cyan/10 w-fit p-3 rounded-xl mb-4">design_services</span>
+                                <div>
+                                    <h4 class="text-white font-bold text-xl">Product Design</h4>
+                                    <p class="text-gray-400 text-sm mt-2">End-to-end flows</p>
+                                </div>
+                            </div>
+                            <div
+                                class="p-6 rounded-2xl bg-card-dark border border-border-dark flex flex-col justify-between hover:border-primary transition-colors group translate-y-8 spotlight-card">
+                                <span
+                                    class="material-symbols-outlined text-4xl text-accent-pink bg-accent-pink/10 w-fit p-3 rounded-xl mb-4">code</span>
+                                <div>
+                                    <h4 class="text-white font-bold text-xl">Development</h4>
+                                    <p class="text-gray-400 text-sm mt-2">HTML/CSS/JS</p>
+                                </div>
+                            </div>
+                            <div
+                                class="p-6 rounded-2xl bg-card-dark border border-border-dark flex flex-col justify-between hover:border-primary transition-colors group -mt-8 spotlight-card">
+                                <span
+                                    class="material-symbols-outlined text-4xl text-yellow-400 bg-yellow-400/10 w-fit p-3 rounded-xl mb-4">psychology</span>
+                                <div>
+                                    <h4 class="text-white font-bold text-xl">UX Research</h4>
+                                    <p class="text-gray-400 text-sm mt-2">User personas &amp; journeys</p>
+                                </div>
+                            </div>
+                            <div
+                                class="p-6 rounded-2xl bg-card-dark border border-border-dark flex flex-col justify-between hover:border-primary transition-colors group spotlight-card">
+                                <span
+                                    class="material-symbols-outlined text-4xl text-primary bg-primary/10 w-fit p-3 rounded-xl mb-4">view_quilt</span>
+                                <div>
+                                    <h4 class="text-white font-bold text-xl">Prototyping</h4>
+                                    <p class="text-gray-400 text-sm mt-2">High-fidelity interactions</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- WORK / SELECTED PROJECTS -->
+        <section class="px-6 md:px-20 lg:px-40 py-20 bg-black/20" id="work">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+                    <div>
+                        <h2 class="text-5xl md:text-6xl font-bold text-white mb-2">Selected Work</h2>
+                        <p class="text-gray-400 text-lg">A collection of pixels with purpose.</p>
+                    </div>
+                    <button
+                        class="flex items-center gap-2 text-white border-b border-primary pb-1 hover:text-primary transition-colors">
+                        View All Projects <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Project Card 1 -->
+                    <div
+                        class="group relative rounded-3xl overflow-hidden bg-card-dark border border-border-dark hover-card-tilt cursor-pointer">
+                        <div class="aspect-[4/3] w-full overflow-hidden">
+                            <div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-500"
+                                data-alt="Modern dark mode fintech dashboard interface"
+                                style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA1rX9lO4aqVNzicmup58skIHagFh7G7kaj99LGPSw4eKgy34vFM9YLHNyLBTKpi1pT3gf5216El1JaZu-ifSpuWmx_oFAKA49-6VoKXkPcSjtUHwuA0SYHeYD0XpLI8FqYLm-GsIfjWImjHhtQ5nkb74ulix03ESYNQNeT9dFdeGBBxLuncr86PJGbjTSAswrmvz8Jo1jI-2rjFUfL7G_LTZT_CUWB3Qge80Q24NlBEBbjTXsmjLJ8N_Y-dd2-4SL3-axK94k5RhM');">
+                            </div>
+                        </div>
+                        <div class="p-8">
+                            <div class="flex gap-2 mb-4">
+                                <span
+                                    class="px-3 py-1 rounded-full bg-white/5 text-xs font-medium text-accent-cyan border border-white/10">Mobile
+                                    App</span>
+                                <span
+                                    class="px-3 py-1 rounded-full bg-white/5 text-xs font-medium text-gray-300 border border-white/10">Fintech</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white mb-2 group-hover:text-primary transition-colors">
+                                NeoBank Experience</h3>
+                            <p class="text-gray-400 text-sm line-clamp-2">Redesigning the banking experience for Gen Z
+                                with gamification and simplified flows.</p>
+                        </div>
+                        <div
+                            class="absolute top-6 right-6 h-12 w-12 rounded-full bg-white text-black flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all translate-y-4 group-hover:translate-y-0">
+                            <span class="material-symbols-outlined">arrow_outward</span>
+                        </div>
+                    </div>
+                    <!-- Project Card 2 -->
+                    <div
+                        class="group relative rounded-3xl overflow-hidden bg-card-dark border border-border-dark hover-card-tilt cursor-pointer md:mt-16">
+                        <div class="aspect-[4/3] w-full overflow-hidden">
+                            <div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-500"
+                                data-alt="Clean minimalist e-commerce fashion website layout"
+                                style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCXv3hMdJPmBySng3Ae1AaO0gHgUs9IKW80UMFYHIfW2NWdwIgexf63OJnWiw03HH4IMYMgNpq6HyPuNIWpZR4rr5ed9orjAr_2JZ0vXB_iD2QjqIyhtL4UUtyKGymyjO9D5mTHRKttYpHaqbwD1vhf7tdUu87fCcuuk_W8xwEYYF1W3ncmsGd-dO5s5ERE5uxAXK0aPkGgZgVZVqqwffwvSVN-1XcW7p8SRwbe9V4hIuNLxskbwhrBDOizZefJODTiYh5nw-y1sY0');">
+                            </div>
+                        </div>
+                        <div class="p-8">
+                            <div class="flex gap-2 mb-4">
+                                <span
+                                    class="px-3 py-1 rounded-full bg-white/5 text-xs font-medium text-accent-pink border border-white/10">Web
+                                    Design</span>
+                                <span
+                                    class="px-3 py-1 rounded-full bg-white/5 text-xs font-medium text-gray-300 border border-white/10">E-commerce</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white mb-2 group-hover:text-primary transition-colors">
+                                Vogue Fashion Store</h3>
+                            <p class="text-gray-400 text-sm line-clamp-2">A minimalist approach to fashion e-commerce
+                                focusing on visual storytelling and conversion.</p>
+                        </div>
+                        <div
+                            class="absolute top-6 right-6 h-12 w-12 rounded-full bg-white text-black flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all translate-y-4 group-hover:translate-y-0">
+                            <span class="material-symbols-outlined">arrow_outward</span>
+                        </div>
+                    </div>
+                    <!-- Project Card 3 -->
+                    <div
+                        class="group relative rounded-3xl overflow-hidden bg-card-dark border border-border-dark hover-card-tilt cursor-pointer">
+                        <div class="aspect-[4/3] w-full overflow-hidden">
+                            <div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-500"
+                                data-alt="Vibrant travel booking application interface with maps"
+                                style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDdPcZhOr46glQI3mG6Us4VGOMIVdNoKz-JgbOMA7s3aDW09QL343hrfaOHyvR-hoRuv7G0FWLdX0zCuMDSaryP3dtFlm3gGXj78ZDGsstH1dMqqqggiw2RyMoAvJKmZ-AIOecMh31A_7hxREvruGXdkdTv1_HHGkkkRt_sjo5SGFZQM5OajYXokFnYheZ-Cfzd-G9tT9UaO5JPn8ZLBITvfUobB1kGCNMcit1NHWmGMuv9Gx_Zx4RlFLrCax44Ddz0813qtut1SfA');">
+                            </div>
+                        </div>
+                        <div class="p-8">
+                            <div class="flex gap-2 mb-4">
+                                <span
+                                    class="px-3 py-1 rounded-full bg-white/5 text-xs font-medium text-yellow-400 border border-white/10">Case
+                                    Study</span>
+                                <span
+                                    class="px-3 py-1 rounded-full bg-white/5 text-xs font-medium text-gray-300 border border-white/10">UX
+                                    Research</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white mb-2 group-hover:text-primary transition-colors">
+                                Wanderlust Travel</h3>
+                            <p class="text-gray-400 text-sm line-clamp-2">Simplifying complex itinerary planning through
+                                intuitive card sorting and drag-and-drop interfaces.</p>
+                        </div>
+                        <div
+                            class="absolute top-6 right-6 h-12 w-12 rounded-full bg-white text-black flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all translate-y-4 group-hover:translate-y-0">
+                            <span class="material-symbols-outlined">arrow_outward</span>
+                        </div>
+                    </div>
+                    <!-- Project Card 4 -->
+                    <div
+                        class="group relative rounded-3xl overflow-hidden bg-card-dark border border-border-dark hover-card-tilt cursor-pointer md:mt-16">
+                        <div class="aspect-[4/3] w-full overflow-hidden">
+                            <div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-500"
+                                data-alt="Bold and colorful food delivery app concept art"
+                                style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC4Wz4JXT3Eu7q9IvYHH7P-G2CwTsforwzQKY1C5S4AR-0lbk7ZbZIxnYIBfyM_xGMrahleT9ay19Zd7CtF9J5w_M3jtsaA6Rd-G6gGNCewDj59ESCJSRlgMAuttRqVuTDrHuEU_Q-HDmT5vT7Bkcsqs1MqZJxZrn0LpDMygAKYjFpR_QRNp--goWWmvrDm9FI7fAVkkB2J1eFGNzY1IS1jQVcxGvL3ALUAtLPwF4_KWhlrzg9qQWZgsHwzn1TEYOb31DeYQzJCl6g');">
+                            </div>
+                        </div>
+                        <div class="p-8">
+                            <div class="flex gap-2 mb-4">
+                                <span
+                                    class="px-3 py-1 rounded-full bg-white/5 text-xs font-medium text-purple-400 border border-white/10">Concept</span>
+                                <span
+                                    class="px-3 py-1 rounded-full bg-white/5 text-xs font-medium text-gray-300 border border-white/10">Visual</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white mb-2 group-hover:text-primary transition-colors">
+                                Craze Food</h3>
+                            <p class="text-gray-400 text-sm line-clamp-2">Experimental UI design exploring brutalist
+                                aesthetics in a food delivery context.</p>
+                        </div>
+                        <div
+                            class="absolute top-6 right-6 h-12 w-12 rounded-full bg-white text-black flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all translate-y-4 group-hover:translate-y-0">
+                            <span class="material-symbols-outlined">arrow_outward</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- RESUME & DOWNLOAD -->
+        <section class="py-20 px-6 md:px-20 lg:px-40" id="resume">
+            <div class="max-w-4xl mx-auto">
+                <div
+                    class="relative rounded-[2.5rem] bg-gradient-to-b from-[#2a1e42] to-[#161022] border border-border-dark p-10 md:p-16 overflow-hidden text-center">
+                    <!-- Decorative Background Elements -->
+                    <div class="absolute top-0 right-0 p-20 bg-primary/20 blur-[80px] rounded-full"></div>
+                    <div class="absolute bottom-0 left-0 p-20 bg-accent-pink/10 blur-[60px] rounded-full"></div>
+                    <div class="relative z-10 flex flex-col items-center">
+                        <div
+                            class="h-16 w-16 rounded-2xl bg-white text-primary flex items-center justify-center mb-6 shadow-xl shadow-primary/20 rotate-3 hover:rotate-12 transition-transform duration-300">
+                            <span class="material-symbols-outlined text-4xl">folder_open</span>
+                        </div>
+                        <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">Want the full context?</h2>
+                        <p class="text-gray-400 text-lg max-w-lg mx-auto mb-10">
+                            Download my resume to see the detailed timeline of my education at RCCIIT, my technical
+                            stack, and my certifications.
+                        </p>
+                        <a class="group relative inline-flex items-center gap-4 bg-primary hover:bg-white hover:text-primary text-white px-8 py-4 rounded-xl font-bold text-lg transition-all duration-300 shadow-lg shadow-primary/40"
+                            href="#">
+                            <span class="material-symbols-outlined text-2xl group-hover:animate-bounce">download</span>
+                            <span>Download Resume.pdf</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- FOOTER & CONTACT -->
+        <footer class="px-6 md:px-20 lg:px-40 pt-20 pb-40 border-t border-white/5 bg-[#120d1c]" id="contact">
+            <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between gap-12">
+                <div class="flex flex-col gap-6 max-w-md">
+                    <h2 class="text-6xl md:text-8xl font-bold tracking-tighter text-white">Let's<br /><span
+                            class="text-primary">Talk.</span></h2>
+                    <p class="text-gray-400 text-xl">
+                        Have a project in mind or just want to chat about design systems? My inbox is always open.
+                    </p>
+                    <a class="text-2xl md:text-3xl font-bold text-white hover:text-accent-cyan underline decoration-2 underline-offset-8 decoration-gray-600 hover:decoration-accent-cyan transition-all w-fit"
+                        href="mailto:hello@bhumika.design">
+                        hello@bhumika.design
+                    </a>
+                </div>
+                <div class="flex flex-col justify-end gap-8">
+                    <div class="flex gap-4">
+                        <a class="h-14 w-14 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-white hover:text-black hover:border-white transition-all duration-300 group"
+                            href="#">
+                            <span
+                                class="material-symbols-outlined group-hover:scale-110 transition-transform">alternate_email</span>
+                        </a>
+                        <a class="h-14 w-14 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-[#0077b5] hover:border-[#0077b5] transition-all duration-300 group"
+                            href="#">
+                            <span
+                                class="material-symbols-outlined group-hover:scale-110 transition-transform">work</span>
+                            <!-- LinkedIn proxy icon -->
+                        </a>
+                        <a class="h-14 w-14 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-[#ea4c89] hover:border-[#ea4c89] transition-all duration-300 group"
+                            href="#">
+                            <span
+                                class="material-symbols-outlined group-hover:scale-110 transition-transform">brush</span>
+                            <!-- Dribbble proxy icon -->
+                        </a>
+                    </div>
+                    <div class="text-gray-500 text-sm">
+                        <p>© 2025 Bhumika Das. All rights reserved.</p>
+                        <p>Designed with ❤️ and code.</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Custom Cursor Elements -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <script>
+        // --- Custom Cursor ---
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+
+        window.addEventListener('mousemove', function (e) {
+            const posX = e.clientX;
+            const posY = e.clientY;
+
+            // Dot follows instantly
+            cursorDot.style.left = `${posX}px`;
+            cursorDot.style.top = `${posY}px`;
+
+            // Outline follows with delay (GSAP for smoothness)
+            cursorOutline.animate({
+                left: `${posX}px`,
+                top: `${posY}px`
+            }, { duration: 500, fill: "forwards" });
+        });
+
+        // Add magnetic/active state to interactive elements
+        const interactiveElements = document.querySelectorAll('a, button, .hover-card-tilt');
+        interactiveElements.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursorOutline.style.transform = 'translate(-50%, -50%) scale(1.5)';
+                cursorOutline.style.backgroundColor = 'rgba(19, 236, 219, 0.1)';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursorOutline.style.transform = 'translate(-50%, -50%) scale(1)';
+                cursorOutline.style.backgroundColor = 'transparent';
+            });
+        });
+
+        // --- vanilla-tilt 3D Effect ---
+        VanillaTilt.init(document.querySelectorAll(".hover-card-tilt"), {
+            max: 15,
+            speed: 400,
+            glare: true,
+            "max-glare": 0.2,
+            scale: 1.05
+        });
+
+        // --- Spotlight Effect ---
+        const cards = document.querySelectorAll('.spotlight-card');
+        cards.forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+
+        // --- Scroll Reveal Animation ---
+        const revealElements = document.querySelectorAll('h1, h2, h3, p, button, .hover-card-tilt, .spotlight-card');
+
+        // Add class initially
+        revealElements.forEach(el => el.classList.add('reveal-on-scroll'));
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target); // Only animate once
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach((el) => observer.observe(el));
+    </script>
+</body>
+
+</html>
